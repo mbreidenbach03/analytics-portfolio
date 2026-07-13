@@ -89,3 +89,27 @@ JOIN courses AS c
 	on e.course_id = c.course_id
 GROUP BY c.department
 ORDER BY students_enrolled DESC;
+
+
+-- Show each graduation year and the highest GPA for that year
+-- Only include GPAs that are at least a 3.70 and sort them highest to lowest
+
+SELECT 
+	students.graduation_year,
+	MAX(gpa) AS highest_gpa
+FROM students
+GROUP BY students.graduation_year
+HAVING MAX(students.gpa) >= 3.70
+ORDER BY highest_gpa DESC;
+
+-- Show each department, the number of courses offered in each department, and the average number of credits per course
+-- only include departments with at least two courses and sort the results by number of classes highest to lowest
+
+SELECT 
+	courses.department,
+	COUNT(courses.department) AS num_classes,
+	AVG(courses.credits) AS avg_credits
+FROM courses
+GROUP BY courses.department
+HAVING COUNT(courses.department) >= 2
+ORDER BY num_classes DESC;
